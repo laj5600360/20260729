@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>防詐守護者｜守護家人的財產安全</title>
+    <meta
+      name="description"
+      content="一頁式防詐宣導網站，介紹常見詐騙手法、防詐小技巧、應對流程與反詐騙專線。"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #fdf7e8;
+        --cream-strong: #f7e7c7;
+        --amber: #f4b35e;
+        --amber-dark: #d97b1b;
+        --orange: #ef7b2d;
+        --text: #4f3e2f;
+        --muted: #7b6755;
+        --shadow: 0 10px 30px rgba(79, 62, 47, 0.12);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        color: var(--text);
+        background: linear-gradient(180deg, #fffdf8 0%, var(--cream) 100%);
+        line-height: 1.7;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        background: #000;
+        color: #fff;
+        padding: 0.75rem 1rem;
+        z-index: 1000;
+      }
+
+      .skip-link:focus {
+        left: 1rem;
+        top: 1rem;
+      }
+
+      .navbar {
+        background: rgba(255, 250, 244, 0.95);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--amber-dark);
+      }
+
+      .btn-primary-custom {
+        background: var(--orange);
+        border-color: var(--orange);
+        color: #fff;
+      }
+
+      .btn-primary-custom:hover,
+      .btn-primary-custom:focus {
+        background: var(--amber-dark);
+        border-color: var(--amber-dark);
+        color: #fff;
+      }
+
+      .btn-danger-custom {
+        background: #dc3545;
+        border-color: #dc3545;
+        color: #fff;
+      }
+
+      .btn-danger-custom:hover,
+      .btn-danger-custom:focus {
+        background: #c82333;
+        border-color: #c82333;
+        color: #fff;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #fff7e8 0%, #f7e1b7 100%);
+        padding: 7rem 0 5rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+      }
+
+      .hero .lead {
+        font-size: 1.1rem;
+        color: var(--muted);
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--amber-dark);
+        margin-bottom: 0.75rem;
+      }
+
+      .section-subtitle {
+        color: var(--muted);
+        margin-bottom: 2rem;
+      }
+
+      .card {
+        border: 0;
+        border-radius: 1.25rem;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 36px rgba(79, 62, 47, 0.16);
+      }
+
+      .card-img-top {
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .badge-soft {
+        background: #fff3df;
+        color: var(--amber-dark);
+        border: 1px solid #f6d8a8;
+        font-weight: 600;
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+        border-left: 3px solid #f6c784;
+        margin-bottom: 1.25rem;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -0.7rem;
+        top: 0.25rem;
+        width: 1rem;
+        height: 1rem;
+        background: var(--orange);
+        border-radius: 50%;
+      }
+
+      .faq .accordion-button:not(.collapsed) {
+        background: #fff8eb;
+        color: var(--amber-dark);
+        font-weight: 700;
+      }
+
+      .quiz-option {
+        border: 1px solid #f0d4aa;
+        border-radius: 0.75rem;
+        background: #fffdfa;
+        padding: 0.85rem 1rem;
+        margin-bottom: 0.6rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .quiz-option:hover {
+        border-color: var(--amber);
+        background: #fff5e4;
+      }
+
+      .quiz-option.correct {
+        border-color: #2e8b57;
+        background: #f0fff5;
+      }
+
+      .quiz-answer {
+        border-left: 4px solid var(--amber);
+        background: #fff9ef;
+        padding: 0.9rem 1rem;
+        margin-top: 0.5rem;
+        display: none;
+      }
+
+      footer {
+        background: #3d2f22;
+        color: #fdf7e8;
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 5rem 0 3rem;
+        }
+
+        .card-img-top {
+          height: 190px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">直接跳到主要內容</a>
+    <header>
+      <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+            <img src="images/1.jpg" alt="柴犬防詐徽章 Logo" width="40" height="40" class="rounded-circle" />
+            <span>防詐守護者</span>
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="切換導覽"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav gap-lg-3">
+              <li class="nav-item"><a class="nav-link" href="#scams">常見詐騙</a></li>
+              <li class="nav-item"><a class="nav-link" href="#tips">防詐技巧</a></li>
+              <li class="nav-item"><a class="nav-link" href="#steps">應對流程</a></li>
+              <li class="nav-item"><a class="nav-link" href="#cases">真實案例</a></li>
+              <li class="nav-item"><a class="nav-link" href="#quiz">小測驗</a></li>
+              <li class="nav-item"><a class="nav-link" href="#faq">常見問題</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <span class="badge badge-soft px-3 py-2 rounded-pill mb-3">溫暖且值得信賴的防詐宣導</span>
+              <h1>守護您的辛苦錢，遠離詐騙免驚慌！</h1>
+              <p class="lead mt-3">
+                多一分小心，少一分損失。從認清常見詐騙手法開始，讓我們陪您一起守護家人的財產安全。
+              </p>
+              <div class="d-flex flex-wrap gap-3 mt-4">
+                <a class="btn btn-primary-custom btn-lg px-4" href="#scams">開始了解防詐</a>
+                <a class="btn btn-danger-custom btn-lg px-4" href="tel:165">撥打 165 反詐騙專線</a>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <img src="images/1.jpg" alt="柴犬守護長者的防詐主視覺" class="img-fluid rounded-4 shadow" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="scams">
+        <div class="container">
+          <div class="text-center mb-4">
+            <h2 class="section-title">常見詐騙手法</h2>
+            <p class="section-subtitle">認清花招，就能輕鬆避開陷阱。</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+              <article class="card h-100">
+                <img src="images/3-1.jpg" class="card-img-top" alt="假投資詐騙插圖" />
+                <div class="card-body">
+                  <span class="badge badge-soft mb-2">1. 假投資詐騙</span>
+                  <p class="card-text">標榜「保證獲利、穩賺不賠」，但天下沒有白吃的午餐。</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="card h-100">
+                <img src="images/3-2.jpg" class="card-img-top" alt="假親友借錢插圖" />
+                <div class="card-body">
+                  <span class="badge badge-soft mb-2">2. 假親友借錢</span>
+                  <p class="card-text">先別急著匯款，先用原本的電話確認對方身分。</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="card h-100">
+                <img src="images/3-3.jpg" class="card-img-top" alt="假檢警辦案插圖" />
+                <div class="card-body">
+                  <span class="badge badge-soft mb-2">3. 假檢警辦案</span>
+                  <p class="card-text">警察與檢察官不會要求您在電話中轉帳或交出存摺。</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="card h-100">
+                <img src="images/3-4.jpg" class="card-img-top" alt="網購解除分期插圖" />
+                <div class="card-body">
+                  <span class="badge badge-soft mb-2">4. 網購／解除分期</span>
+                  <p class="card-text">ATM 與網路銀行沒有「解除設定」功能，請不要上當。</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="card h-100">
+                <img src="images/3-5.jpg" class="card-img-top" alt="假中獎通知插圖" />
+                <div class="card-body">
+                  <span class="badge badge-soft mb-2">5. 假中獎通知</span>
+                  <p class="card-text">先付錢才能領獎，通常就是對方的圈套。</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="card h-100">
+                <img src="images/3-6.jpg" class="card-img-top" alt="假銀行客服插圖" />
+                <div class="card-body">
+                  <span class="badge badge-soft mb-2">6. 假銀行客服</span>
+                  <p class="card-text">銀行不會主動要求您提供帳密與簡訊驗證碼。</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="tips">
+        <div class="container">
+          <div class="text-center mb-4">
+            <h2 class="section-title">防詐小技巧</h2>
+            <p class="section-subtitle">記住五不原則，築起防護牆。</p>
+          </div>
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+              <img src="images/4.jpg" alt="五不原則插圖" class="img-fluid rounded-4 shadow" />
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="card h-100 p-3">
+                    <h3 class="h6 fw-bold">🔒 不透露個資</h3>
+                    <p class="mb-0">帳號、密碼、身分證字號與驗證碼都不要隨便告訴陌生人。</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100 p-3">
+                    <h3 class="h6 fw-bold">🔗 不點陌生連結</h3>
+                    <p class="mb-0">收到可疑簡訊或 LINE，先不要點選連結，避免手機被植入木馬。</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100 p-3">
+                    <h3 class="h6 fw-bold">📵 不輕信陌生來電</h3>
+                    <p class="mb-0">來電顯示「+」號時，尤其要提高警覺。</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100 p-3">
+                    <h3 class="h6 fw-bold">💰 不隨意匯款</h3>
+                    <p class="mb-0">遇到「轉帳」「監管帳號」等字眼，請立刻掛斷。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="steps">
+        <div class="container">
+          <div class="text-center mb-4">
+            <h2 class="section-title">遇到詐騙怎麼辦</h2>
+            <p class="section-subtitle">疑似遇到詐騙時，請遵循這 5 個步驟。</p>
+          </div>
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+              <img src="images/5.jpg" alt="防詐步驟流程圖" class="img-fluid rounded-4 shadow" />
+            </div>
+            <div class="col-lg-7">
+              <div class="timeline-item">
+                <h3 class="h6 fw-bold">步驟 1：發現可疑</h3>
+                <p class="mb-0">收到陌生電話、簡訊或要求匯款的訊息時，先停下來確認。</p>
+              </div>
+              <div class="timeline-item">
+                <h3 class="h6 fw-bold">步驟 2：保持冷靜</h3>
+                <p class="mb-0">深呼吸，不要被對方急著催促的情緒帶走。</p>
+              </div>
+              <div class="timeline-item">
+                <h3 class="h6 fw-bold">步驟 3：停止操作</h3>
+                <p class="mb-0">絕不轉帳、不提供密碼或驗證碼、不點擊任意網址。</p>
+              </div>
+              <div class="timeline-item">
+                <h3 class="h6 fw-bold">步驟 4：撥打 165</h3>
+                <p class="mb-0">立刻查證，讓專業人員協助您判斷是否為詐騙。</p>
+              </div>
+              <div class="timeline-item">
+                <h3 class="h6 fw-bold">步驟 5：通報處置</h3>
+                <p class="mb-0">若已匯款，請立即撥打 110 或聯絡銀行啟動圈存機制。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="cases">
+        <div class="container">
+          <div class="text-center mb-4">
+            <h2 class="section-title">真實案例分享</h2>
+            <p class="section-subtitle">借鏡真實故事，避免遺憾發生。</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <article class="card h-100">
+                <img src="images/6-1.jpg" class="card-img-top" alt="假親友借錢案例插圖" />
+                <div class="card-body">
+                  <h3 class="h5 fw-bold">案例一：來自「好久不見的好友」的簡訊</h3>
+                  <p>
+                    68 歲的張阿姨收到 LINE 訊息，對方謊稱手機壞了，之後又要求借 5 萬元急用。這是典型的盜用親友帳號詐騙。
+                  </p>
+                  <p class="mb-0 text-muted">提醒：遇到親友借錢，請先用原本的電話或家人確認。</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-lg-6">
+              <article class="card h-100">
+                <img src="images/6-2.jpg" class="card-img-top" alt="假檢警辦案案例插圖" />
+                <div class="card-body">
+                  <h3 class="h5 fw-bold">案例二：自稱「檢察官」要監管帳戶</h3>
+                  <p>
+                    72 歲的陳伯伯接到電話，被恐嚇說帳戶涉及洗錢，若不將存款交給指定人員就會被逮捕。司法機關不會這樣辦案。
+                  </p>
+                  <p class="mb-0 text-muted">提醒：司法單位不會用電話要求您轉帳或交出現金。</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="quiz">
+        <div class="container">
+          <div class="text-center mb-4">
+            <h2 class="section-title">防詐知識小測驗</h2>
+            <p class="section-subtitle">看看您對防詐知識的掌握程度。</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-8 mx-auto">
+              <div class="card p-4">
+                <div class="mb-4">
+                  <h3 class="h5 fw-bold">Q1. 接到自稱警察的電話，說帳戶涉嫌詐騙案，要您把錢轉到「安全帳戶」，您應該怎麼做？</h3>
+                  <div class="quiz-option" data-correct="false">A. 趕快去 ATM 照著指示轉帳</div>
+                  <div class="quiz-option" data-correct="false">B. 把銀行密碼和帳號全告訴對方</div>
+                  <div class="quiz-option" data-correct="true">C. 立刻掛斷電話，並撥打 165 查證</div>
+                  <div class="quiz-option" data-correct="false">D. 約對方碰面把現金交給他</div>
+                  <div class="quiz-answer">正確答案：C。警察與檢察官辦案絕對不會要求您在電話中轉帳。</div>
+                </div>
+
+                <div class="mb-4">
+                  <h3 class="h5 fw-bold">Q2. 收到簡訊寫著「您的包裹已送達，請點擊連結領取」，您應該怎麼做？</h3>
+                  <div class="quiz-option" data-correct="false">A. 馬上點進去填寫資料</div>
+                  <div class="quiz-option" data-correct="true">B. 不要點擊連結，直接刪除或透過官方管道查詢</div>
+                  <div class="quiz-option" data-correct="false">C. 轉發給所有 LINE 好友</div>
+                  <div class="quiz-option" data-correct="false">D. 回覆簡訊詢問內容</div>
+                  <div class="quiz-answer">正確答案：B。可疑網址可能是釣魚網站或木馬。</div>
+                </div>
+
+                <div class="mb-4">
+                  <h3 class="h5 fw-bold">Q3. 好久沒聯絡的姪子突然用 LINE 加您，說急需 10 萬元周轉，您該怎麼做？</h3>
+                  <div class="quiz-option" data-correct="false">A. 立刻跑去銀行匯款</div>
+                  <div class="quiz-option" data-correct="true">B. 先用舊的電話號碼打給姪子或其父母確認</div>
+                  <div class="quiz-option" data-correct="false">C. 把信用卡卡號拍給對方</div>
+                  <div class="quiz-option" data-correct="false">D. 請對方先匯 1,000 元確認身份</div>
+                  <div class="quiz-answer">正確答案：B。涉及錢的情況，請務必以原有方式親自確認。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5 faq" id="faq">
+        <div class="container">
+          <div class="text-center mb-4">
+            <h2 class="section-title">常見問題</h2>
+            <p class="section-subtitle">點擊標題即可展開解答。</p>
+          </div>
+          <div class="row">
+            <div class="col-lg-8 mx-auto">
+              <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="faqOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                      165 反詐騙專線是什麼時候可以打？需要收費嗎？
+                    </button>
+                  </h3>
+                  <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="faqOne" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                      165 專線是 24 小時全年無休的警政服務諮詢專線，市話或手機直撥皆可，免費使用。
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="faqTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                      銀行會要求我在電話中提供簡訊驗證碼（OTP）嗎？
+                    </button>
+                  </h3>
+                  <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="faqTwo" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                      絕對不會。簡訊驗證碼是帳戶的臨時鑰匙，銀行客服不會主動索取。
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="faqThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                      收到可疑的 LINE 訊息或投資群組該怎麼辦？
+                    </button>
+                  </h3>
+                  <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="faqThree" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                      請直接使用 LINE 的「檢舉」與「封鎖」功能，切勿點擊群組內任何連結或下載未知 App。
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5">
+        <div class="container">
+          <div class="card p-4 p-md-5 text-center border-0" style="background: linear-gradient(135deg, #fff7e8, #ffe2b2);">
+            <h2 class="section-title">多一分謹慎，少一分遺憾。有疑問，先撥 165！</h2>
+            <p class="mb-4">防詐騙不只是為了自己，更是為了家人。歡迎將這個網站分享給長輩與親友。</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a class="btn btn-danger-custom btn-lg" href="tel:165">📞 撥打 165 專線諮詢</a>
+              <button class="btn btn-primary-custom btn-lg" id="shareBtn">📲 分享防詐資訊</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="py-4">
+      <div class="container">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-8">
+            <p class="mb-1 fw-bold">政府防詐資源與連結</p>
+            <div class="small">
+              <a class="text-light me-3" href="https://www.165.gov.tw/" target="_blank" rel="noreferrer">內政部警政署 165 全民防騙網</a>
+              <a class="text-light" href="https://www.npa.gov.tw/" target="_blank" rel="noreferrer">內政部警政署服務網</a>
+            </div>
+          </div>
+          <div class="col-md-4 text-md-end small">
+            本網站內容僅供防詐宣導參考，資料來源整理自內政部警政署。
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.querySelectorAll('.quiz-option').forEach((option) => {
+        option.addEventListener('click', function () {
+          const answerBox = this.parentElement.querySelector('.quiz-answer');
+          const options = this.parentElement.querySelectorAll('.quiz-option');
+          options.forEach((item) => item.classList.remove('correct'));
+          if (this.dataset.correct === 'true') {
+            this.classList.add('correct');
+          }
+          answerBox.style.display = 'block';
+        });
+      });
+
+      const shareBtn = document.getElementById('shareBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async () => {
+          const shareData = {
+            title: '防詐守護者',
+            text: '一起學會防詐，守護家人的財產安全。',
+            url: window.location.href,
+          };
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+            } catch (error) {
+              console.log('取消分享');
+            }
+          } else {
+            navigator.clipboard.writeText(window.location.href);
+            alert('網址已複製，您可以貼給親友分享。');
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
